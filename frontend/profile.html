@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WEBIOT - Hồ sơ cá nhân</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ... (toàn bộ style cũ của bạn giữ nguyên) ... */
+    .profile-container {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px #0001;
+      padding: 32px 32px 24px 32px;
+      margin-top: 32px;
+      border: 2px solid #b6eac7;
+    }
+    .profile-header {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 24px;
+      color: #222;
+      border-bottom: 2px solid #b6eac7;
+      padding-bottom: 8px;
+    }
+    .profile-flex {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .profile-left, .profile-right {
+      flex: 1 1 350px;
+      min-width: 320px;
+    }
+    .profile-avatar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .profile-avatar img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #b6eac7;
+      background: #fff;
+    }
+    .profile-avatar .profile-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #222;
+    }
+    .profile-section-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      margin-top: 12px;
+      color: #222;
+    }
+    .profile-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #b6eac7;
+      background: #e6f9ed;
+      margin-bottom: 14px;
+      font-size: 1rem;
+      color: #222;
+    }
+    .profile-input:focus {
+      outline: 2px solid #22dd66;
+      background: #fff;
+    }
+    .profile-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-green {
+      background: #22dd66;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-red {
+      background: #ef5350;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-yellow {
+      background: #ffc107;
+      color: #222;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-purple {
+      background: #a259ff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .profile-github {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .profile-github input {
+      flex: 1;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      margin-bottom: 0;
+    }
+    .profile-github-btn {
+      background: #222;
+      color: #fff;
+      border: none;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-left: -2px;
+      display: flex;
+      align-items: center;
+      height: 42px;
+    }
+    @media (max-width: 900px) {
+      .profile-flex { flex-direction: column; gap: 0; }
+      .profile-left, .profile-right { min-width: unset; }
+    }
+    body {
+      background: #e6f9ed;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>IoT Dashboard</h2>
+      <ul class="menu">
+        <li><a href="dashboard.html" class="item">Màn hình chính</a></li>
+        <li><a href="profile.html" class="item active">Trang cá nhân</a></li>
+        <li><a href="activity.html" class="item">Lịch sử thiết bị</a></li>
+        <li><a href="sensors.html" class="item">Lịch sử cảm biến</a></li>
+      </ul>
+      <div class="admin">🟢 Quản trị viên</div>
+    </aside>
+    <main class="main" style="background:#e6f9ed;min-height:100vh;">
+      <div style="max-width:1200px;margin:32px auto 0 auto;">
+        <div class="profile-container">
+          <div class="profile-header">Thông tin cá nhân</div>
+          <div class="profile-flex">
+            <div class="profile-left">
+              <div class="profile-avatar">
+                <img src="https://i.imgur.com/1Q9Z1Zm.png" alt="avatar" />
+                <div class="profile-name">Lê Đình Tuấn</div>
+              </div>
+              <div class="profile-section-title">Thông tin cá nhân</div>
+              <input class="profile-input" type="text" value="Lê Đình Tuấn" placeholder="Họ và tên *" readonly>
+              <input class="profile-input non-editable" type="text" value="B22DCCN756" placeholder="Mã sinh viên *" readonly>
+              <input class="profile-input" type="email" value="tuanrtkh@email.com" placeholder="Email *" readonly>
+            </div>
+            <div class="profile-right">
+              <div class="profile-section-title">Thông tin dự án</div>
+              <input class="profile-input" type="text" value="IoT Dashboard NodeMCU" placeholder="Tên dự án" readonly>
+              <div class="profile-github">
+                <input class="profile-input" type="text" value="https://github.com/TuanLDrtks/iot-dashboard" placeholder="Link GitHub" readonly>
+                <button class="profile-github-btn" title="Mở GitHub" onclick="window.open('https://github.com/TuanLDrtks/iot-dashboard','_blank')">
+                  <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                </button>
+              </div>
+              <div class="profile-btns" style="margin-top:24px;">
+                <button class="btn-yellow" id="edit-btn">Sửa</button>
+                <button class="btn-purple" id="save-btn">Lưu thay đổi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

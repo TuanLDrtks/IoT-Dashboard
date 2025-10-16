@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WEBIOT - Dữ liệu cảm biến</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>IoT Dashboard</h2>
+      <ul class="menu">
+        <li><a href="dashboard.html" class="item">Màn hình chính</a></li>
+        <li><a href="profile.html" class="item">Trang cá nhân</a></li>
+        <li><a href="activity.html" class="item">Lịch sử thiết bị</a></li>
+        <li><a href="sensors.html" class="item active">Lịch sử cảm biến</a></li>
+      </ul>
+      <div class="admin">🟢 Admin User</div>
+    </aside>
+    <main class="main" style="background:#e6f9ed;min-height:100vh;">
+      <div style="max-width:1100px;margin:32px auto 0 auto;">
+        <div style="background:#fff;border-radius:16px;padding:32px 24px;box-shadow:0 2px 8px #0001;">
+          <h2 style="margin:0 0 8px 0;font-size:1.2rem;">Dữ liệu Cảm biến</h2>
+          <div class="search-filters" style="display:flex; gap:16px; margin:24px 0; align-items:flex-end; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 150px;">
+              <label for="sensor-type-select" style="font-size:0.9rem; font-weight:600; margin-bottom:4px; display:block;">Loại cảm biến</label>
+              <select id="sensor-type-select" style="width:100%; padding:10px; border-radius:8px; border:1px solid #b6eac7;">
+                <option value="all">Tất cả</option>
+                <option value="temperature">Nhiệt độ</option>
+                <option value="humidity">Độ ẩm</option>
+                <option value="lux">Ánh sáng</option>
+              </select>
+            </div>
+            <div style="flex: 1; min-width: 150px;">
+              <label for="value-input" style="font-size:0.9rem; font-weight:600; margin-bottom:4px; display:block;">Giá trị</label>
+              <input type="text" id="value-input" placeholder="Nhập một số..." style="width:100%; padding:10px; border-radius:8px; border:1px solid #b6eac7;">
+            </div>
+            <div style="flex: 2; min-width: 200px;">
+              <label for="time-input" style="font-size:0.9rem; font-weight:600; margin-bottom:4px; display:block;">Tìm theo thời gian</label>
+              <input type="text" id="time-input" placeholder="hh:mm:ss dd/mm/yyyy" style="width:100%; padding:10px; border-radius:8px; border:1px solid #b6eac7;">
+            </div>
+            <button class="btn-green" onclick="performSearch()" style="padding:10px 20px;">Tìm kiếm</button>
+          </div>
+          <table style="width:100%;border-collapse:collapse;background:#e6f9ed;border-radius:12px;overflow:hidden;">
+            <thead>
+              <tr style="background:#22dd66;color:#fff;">
+                <th style="padding:10px;text-align:center;">STT</th>
+                <th style="padding:10px;text-align:center;">Nhiệt độ</th>
+                <th style="padding:10px;text-align:center;">Độ ẩm</th>
+                <th style="padding:10px;text-align:center;">Ánh sáng</th>
+                <th style="padding:10px;text-align:center;">Thời gian</th>
+              </tr>
+            </thead>
+            <tbody id="sensor-body"></tbody>
+          </table>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px;">
+            <span id="pagination-info" style="color:#6c757d; font-size: 0.9rem;"></span>
+            <div id="pagination-controls" style="display:flex; gap:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/sensor.js"></script>
+</body>
+</html>

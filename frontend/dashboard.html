@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Bảng điều khiển cảm biến IoT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>IoT Dashboard</h2>
+      <ul class="menu">
+        <li><a href="dashboard.html" class="item active">Màn hình chính</a></li>
+        <li><a href="profile.html" class="item">Trang cá nhân</a></li>
+        <li><a href="activity.html" class="item">Lịch sử thiết bị</a></li>
+        <li><a href="sensors.html" class="item">Lịch sử cảm biến</a></li>
+      </ul>
+      <div class="admin">🟢 Quản trị viên</div>
+    </aside>
+    
+    <main class="main" style="background:#e6f9ed;min-height:100vh;">
+      <div class="dashboard-header header">
+        <div>
+            <h1>Bảng điều khiển</h1>
+            <div class="sub">Tổng quan dữ liệu thời gian thực</div>
+        </div>
+        <div class="header-actions">
+          <span class="status">Cập nhật lần cuối: <span id="last-update">--:--:--</span></span>
+          <button class="btn-green" onclick="fetchAll()">Tải lại</button>
+        </div>
+      </div>
+
+      <div class="cards grid">
+        <div class="card temp">
+          <div class="icon">🌡️</div>
+          <div>
+            <div class="label">Nhiệt độ</div>
+            <div class="value" id="temp-value">--</div>
+          </div>
+        </div>
+        <div class="card hum">
+          <div class="icon">💧</div>
+          <div>
+            <div class="label">Độ ẩm</div>
+            <div class="value" id="hum-value">--</div>
+          </div>
+        </div>
+        <div class="card lux">
+          <div class="icon">🔆</div>
+          <div>
+            <div class="label">Ánh sáng</div>
+            <div class="value" id="lux-value">--</div>
+          </div>
+        </div>
+      </div>
+      
+      <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+        <div class="trends card" style="flex: 2; min-width: 400px;">
+            <h3>Xu hướng cảm biến</h3>
+            <canvas id="sensorChart" height="150"></canvas>
+        </div>
+
+        <div class="device-control card" style="flex: 1; min-width: 300px;">
+            <h3>Điều khiển thiết bị</h3>
+            <div class="device-list">
+                <div class="device-item">
+                    <span class="device-label">Đèn 1</span>
+                    <label class="switch">
+                        <input type="checkbox" id="led1-switch" onchange="toggleDevice('led1', this)">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="loader"></span>
+                </div>
+                <div class="device-item">
+                    <span class="device-label">Đèn 2</span>
+                    <label class="switch">
+                        <input type="checkbox" id="led2-switch" onchange="toggleDevice('led2', this)">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="loader"></span>
+                </div>
+                <div class="device-item">
+                    <span class="device-label">Đèn 3</span>
+                    <label class="switch">
+                        <input type="checkbox" id="led3-switch" onchange="toggleDevice('led3', this)">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="loader"></span>
+                </div>
+            </div>
+        </div>
+      </div>
+      
+    </main>
+  </div>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
