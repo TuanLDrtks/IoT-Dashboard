@@ -199,14 +199,6 @@ html,body{
 .switch input:checked + .slider { background-color: var(--green-dark); }
 .switch input:checked + .slider:before { transform: translateX(22px); }
 
-/* responsive */
-@media (max-width:900px){
-  .sidebar{display:none}
-  .main{padding:16px; margin-left: 0;}
-}
-
-/* ⭐ THAY ĐỔI: Thêm lại đầy đủ các style cho trạng thái loading */
-
 /* Loader icon */
 .loader {
   position: absolute;
@@ -219,23 +211,130 @@ html,body{
   width: 24px;
   height: 24px;
   animation: spin 1s linear infinite;
-  display: none; /* Mặc định ẩn */
+  display: none;
 }
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-.switch input:disabled + .slider {
 
-  background: #ef5350 !important; /* Đỏ */
-
-  opacity: 0.7;
-
-  cursor: not-allowed;
-
-}
 /* Khi một thiết bị đang loading */
 .device-item.loading .loader {
-  display: block; /* Hiện icon loading */
+  display: block;
 }
 .device-item.loading .device-label,
 .device-item.loading .switch {
-  visibility: hidden; /* Ẩn tên đèn và nút gạt */
+  visibility: hidden;
+}
+
+/* Profile Page Styles */
+.profile-container {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #0001;
+  padding: 32px;
+  border: 2px solid var(--green-medium);
+}
+.profile-header {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 24px;
+  color: #222;
+  border-bottom: 2px solid var(--green-medium);
+  padding-bottom: 8px;
+}
+.profile-flex {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.profile-left, .profile-right {
+  flex: 1 1 350px;
+  min-width: 320px;
+}
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.profile-avatar img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--green-medium);
+}
+.profile-avatar .profile-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.profile-section-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  margin-top: 12px;
+}
+.profile-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--green-medium);
+  background: var(--green-light);
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+.profile-input:focus {
+  outline: 2px solid var(--green-dark);
+  background: #fff;
+}
+.profile-btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.btn-yellow {
+  background: #ffc107;
+  color: #222;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-purple {
+  background: #a259ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.profile-github {
+  display: flex;
+  align-items: center;
+}
+.profile-github input {
+  flex: 1;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-bottom: 0;
+}
+.profile-github-btn {
+  background: #222;
+  color: #fff;
+  border: none;
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  height: 42px;
+}
+
+/* responsive */
+@media (max-width:900px){
+  .sidebar{display:none}
+  .main{padding:16px; margin-left: 0;}
+  .profile-flex { flex-direction: column; gap: 0; }
 }
